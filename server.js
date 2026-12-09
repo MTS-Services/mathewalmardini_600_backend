@@ -5,6 +5,7 @@ const consultationRoutes = require('./src/routes/consultationRoutes');
 const bathroomSelectionRoutes = require('./src/routes/bathroomSelectionRoutes');
 const uploadRoutes = require('./src/routes/uploadRoutes');
 const googleReviewsRoutes = require('./src/routes/googleReviewsRoutes');
+const integrationRoutes = require('./src/routes/integrationRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -59,6 +60,7 @@ app.use('/api', consultationRoutes);
 app.use('/api', bathroomSelectionRoutes);
 app.use('/api', uploadRoutes);
 app.use('/api', googleReviewsRoutes);
+app.use('/api', integrationRoutes);
 console.log('Consultation routes registered at /api');
 console.log('Bathroom selection routes registered at /api');
 console.log('Upload routes registered at /api');

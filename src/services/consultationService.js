@@ -1,6 +1,8 @@
 const crypto = require('crypto');
 const prisma = require('../config/database');
 const emailService = require('./emailService');
+const webhookService = require('./webhookService');
+const publicConsultation = require('../utils/publicConsultation');
 const { getConsultationEmailTemplate, getConfirmationEmailTemplate } = require('./emailTemplates');
 
 class ConsultationService {
@@ -41,6 +43,7 @@ class ConsultationService {
       });
       
       console.log('✅ Consultation stored in database with ID:', consultation.id);
+      webhookService.emit('consultation.created', publicConsultation(consultation));
       return consultation;
     } catch (error) {
       console.error('❌ Failed to store consultation:', error.message);
